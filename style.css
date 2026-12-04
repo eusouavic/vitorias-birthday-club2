@@ -1,0 +1,531 @@
+
+/* =====================================
+   VITORIA'S BIRTHDAY CLUB
+   FRENCH VINTAGE INVITATION
+===================================== */
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #e9dfca;
+    color: #542b32;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: 'Special Elite', cursive;
+    transition: .3s ease;
+}
+
+/* 2. ÁREA PRINCIPAL */
+
+.experiencia {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+/* 3. ENVELOPE */
+
+.tela-envelope {
+    position: relative;
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity .8s ease;
+}
+
+.texto-superior {
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9b794d;
+    margin-bottom: 35px;
+}
+
+/* 4. ENVELOPE FÍSICO */
+
+.envelope-wrapper {
+    position: relative;
+    width: 340px;
+    height: 220px;
+    max-width: 90vw;
+    perspective: 1200px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d6bd98;
+    border: 1px solid #ad9472;
+    box-shadow: 0 12px 25px #66513a25;
+    z-index: 1;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 125px;
+    background: #b89c77;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #ead8b8;
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 4;
+}
+
+/* 5. SELO */
+
+.selo {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 45% 55% 52% 48%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #914c56,
+        #702e3b 65%,
+        #4d202c
+    );
+    border: 2px solid #a96c68;
+    box-shadow:
+        inset 2px 3px 5px #ffffff25,
+        inset -4px -5px 8px #35121d70,
+        0 5px 10px #35121d35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 7;
+    cursor: pointer;
+    transition: .5s ease;
+}
+
+.selo:hover {
+    transform: translateX(-50%) scale(1.08) rotate(-4deg);
+}
+
+.snoopy-selo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
+.selo-coracao {
+    position: absolute;
+    color: #d7bd88;
+    font-size: 11px;
+    bottom: 7px;
+    right: 12px;
+}
+
+.selo:focus-visible {
+    outline: 3px solid #b28a4e;
+    outline-offset: 4px;
+}
+
+/* 6. DETALHES DO ENVELOPE */
+
+.selo-postal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Special Elite', cursive;
+    font-size: 8px;
+    color: #775b43;
+    z-index: 2;
+}
+
+.endereco {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: 'DM Serif Display', serif;
+    color: #775b43;
+    font-size: 14px;
+    z-index: 5;
+}
+
+.endereco span {
+    font-family: 'Special Elite', cursive;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.instrucao {
+    margin-top: 35px;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #876b58;
+}
+
+.assinatura-envelope {
+    margin-top: 20px;
+    font-family: 'Special Elite', cursive;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a17b42;
+}
+
+
+/* 7. CONVITE ESCONDIDO ATRÁS DO ENVELOPE */
+
+.tela-convite {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(35px);
+
+    z-index: 3;
+
+    transition:
+        opacity .9s ease,
+        transform 1.2s ease,
+        visibility .9s;
+}
+
+.convite {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    margin: auto;
+
+    background: #f8f1df;
+    padding: 45px 30px 30px;
+    text-align: center;
+
+    border: 1px solid #cbb99b;
+    outline: 5px double #b9a582;
+    outline-offset: -12px;
+
+    box-shadow: 8px 10px 25px #66513a30;
+    overflow: hidden;
+}
+
+/* 8. ANIMAÇÃO DE ABERTURA */
+
+.envelope-wrapper.aberto .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.aberto .selo {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(1.5);
+}
+
+.experiencia.aberto .tela-envelope {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.experiencia.aberto .tela-convite {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+
+/* 9. TEXTOS DO CONVITE */
+
+.subtitulo {
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a17b42;
+}
+
+h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 43px;
+    line-height: 1;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+.descricao {
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.mensagem {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 20px 0 10px;
+}
+
+.humor {
+    font-size: 12px;
+    color: #876b58;
+}
+
+/* 10. SNOOPY NO CONVITE */
+
+.imagem-snoopy img {
+    display: block;
+    width: 190px;
+    height: 165px;
+    object-fit: contain;
+    margin: 15px auto;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+/* 11. DATA */
+
+.linha {
+    width: 65%;
+    margin: 15px auto;
+    border-top: 1px solid #c5ad88;
+}
+
+.data {
+    margin: 25px 0;
+}
+
+.data-legenda {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a17b42;
+}
+
+.data h2 {
+    font-family: 'Special Elite', cursive;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.data p {
+    font-size: 11px;
+    margin-top: 8px;
+    color: #876b58;
+}
+
+/* 12. BOTÕES */
+
+#botaoConvite {
+    background: #642e39;
+    color: #fff5df;
+    padding: 14px 25px;
+    margin: 15px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+#confirmar {
+    background: #d7bd88;
+    color: #542b32;
+    padding: 13px 20px;
+    margin: 10px 3px;
+}
+
+#recusar {
+    background: transparent;
+    color: #542b32;
+    border: 1px solid #a98c69;
+    padding: 13px 20px;
+    margin: 10px 3px;
+}
+
+/* 13. DETALHES INTERATIVOS */
+
+.detalhes {
+    display: none;
+    animation: aparecer .6s ease;
+}
+
+.detalhes.ativo {
+    display: block;
+}
+
+.detalhes p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.detalhes h3 {
+    font-family: 'Special Elite', cursive;
+    margin-top: 20px;
+}
+
+#resposta {
+    color: #713744;
+    margin-top: 15px;
+}
+
+/* 14. DECORAÇÕES */
+
+.decoracao {
+    position: absolute;
+    color: #b28a4e;
+    animation: brilhar 2s infinite alternate;
+}
+
+.estrela-1 {
+    top: 90px;
+    left: 30px;
+}
+
+.estrela-2 {
+    top: 175px;
+    right: 25px;
+}
+
+footer {
+    margin-top: 25px;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* 15. ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+@keyframes brilhar {
+    from {
+        opacity: .3;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* 16. CONFETES */
+
+#confetes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.confete {
+    position: absolute;
+    top: -20px;
+    font-size: 20px;
+    animation: cair 3s linear forwards;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+/* 17. CELULAR */
+
+@media (max-width: 480px) {
+
+    .envelope-wrapper {
+        width: 310px;
+        height: 205px;
+    }
+
+    .convite {
+        padding: 40px 22px 25px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .mensagem {
+        font-size: 19px;
+    }
+
+    .imagem-snoopy img {
+        width: 150px;
+        height: 140px;
+    }
+}

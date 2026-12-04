@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitoria's Birthday Club</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="experiencia" id="experiencia">
+
+        <!-- ENVELOPE -->
+        <section class="tela-envelope" id="telaEnvelope">
+
+            <p class="texto-superior">
+                YOU HAVE RECEIVED A LETTER
+            </p>
+
+            <div class="envelope-wrapper" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-front"></div>
+
+                <div class="selo-postal">
+                    <span>PAR AVION</span>
+                    <span>12 · XII · 2026</span>
+                </div>
+
+                <div class="endereco">
+                    <span>PRIVATE INVITATION</span>
+                    
+                </div>
+
+                <!-- IMAGEM DO SELO -->
+                <button class="selo" id="abrirEnvelope"
+                    aria-label="Abrir convite">
+
+                    <img src="imagens/snoopy-selo.png"
+                        alt=""
+                        class="snoopy-selo">
+
+                    <span class="selo-coracao">♡</span>
+
+                </button>
+
+            </div>
+
+            <p class="instrucao" id="instrucao">
+                CLIQUE NO SELO PARA ABRIR
+            </p>
+
+        
+
+        </section>
+
+        <!-- CONVITE: A PRÓPRIA CARTA -->
+        <section class="tela-convite" id="telaConvite">
+
+            <article class="convite">
+
+                <span class="decoracao estrela-1">✦</span>
+                <span class="decoracao estrela-2">✧</span>
+
+                <p class="subtitulo">
+                    THE OFFICIAL INVITATION
+                </p>
+
+                <h1>
+                    Vitoria's<br>
+                    Birthday Club
+                </h1>
+
+                <p class="descricao">
+                    A VERY SPECIAL CELEBRATION
+                </p>
+
+                <!-- IMAGEM DENTRO DO CONVITE -->
+                <div class="imagem-snoopy">
+                    <img src="imagens/snoopy-convite.png" alt="Snoopy">
+                </div>
+
+                <div class="linha"></div>
+
+                <p class="mensagem">
+                    Sobrevivi a mais um ano, aos boletos e às minhas próprias decisões.
+                </p>
+
+                <p class="humor">
+                    Acho justo comemorar com álcool. 
+                </p>
+
+                <div class="data">
+
+                    <span class="data-legenda">
+                        SAVE THE DATE
+                    </span>
+
+                    <h2>19 DE DEZEMBRO</h2>
+
+                    <p>SÁBADO · 2026</p>
+
+                </div>
+
+                <div class="linha"></div>
+
+                <button id="botaoConvite">
+                    DISCOVER THE DETAILS ✉
+                </button>
+
+                <section id="detalhes" class="detalhes">
+
+                    <p>
+                        Sua presença foi requisitada para uma noite de celebração, 
+                        bons drinks e decisões que serão julgadas apenas no dia seguinte.
+                    </p>
+
+        
+                    </p>
+
+                    <p>
+                        <strong>
+                            Sua presença é indispensável.
+                        </strong> 
+                    </p>
+
+                    <h3>WILL YOU BE THERE?</h3>
+
+                    
+
+                    <button id="confirmar">
+                        OF COURSE! 
+                    </button>
+
+                    <button id="recusar">
+                        NÃO VOU CONSEGUIR
+                    </button>
+
+                    <p id="resposta"></p>
+
+                </section>
+
+                <footer>
+                    XOXO, THE BIRTHDAY GIRL
+                </footer>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <div id="confetes"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
